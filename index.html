@@ -613,11 +613,12 @@ async function enter(code){
     history.replaceState(null,'','#'+code);lobby();
   }catch(e){live.busy=false;if($('cmsg'))$('cmsg').textContent="Can't reach the race. Check your connection, then try again."}
 }
+const under=q=>!!q.ms||num(q.y,0,FINISH)>300; // too far gone to join; during the countdown you still can
 function heard(){
   let call=null;
   for(const p of live.room.peers()){
     if(p.sameTab||!p.presence)continue;const r=p.presence.race;
-    if(!live.known.has(p.peer)){live.known.add(p.peer);if(r)live.seen.add(r.id)} // a race already under way when we arrived
+    if(!live.known.has(p.peer)){live.known.add(p.peer);if(r&&under(p.presence))live.seen.add(r.id)} // a race already under way when we arrived
     if(p.presence.live&&r&&typeof r.id==='number'&&typeof r.seed==='number'&&!live.seen.has(r.id)&&(!call||r.id<call.id))call=r;
   }
   // two people tapped Start together: the lower number wins
@@ -628,7 +629,7 @@ function lobby(){
   if(!live.room)return entry();
   audio();live.on=true;mode='lobby';$('home').hidden=true;$('hud').hidden=true;
   const used=racers().map(p=>p.presence.col);if(used.includes(live.col))live.col=[0,1,2,3,4,5].find(i=>!used.includes(i))??live.col;
-  for(const p of racers())if(p.presence.race)live.seen.add(p.presence.race.id);
+  for(const p of racers())if(p.presence.race&&under(p.presence))live.seen.add(p.presence.race.id);
   send({live:1,name:store.name||'',col:live.col,race:null,ms:0,y:0});
   show(`<h2>Race live</h2><div class="inv">${qr(link())}<div><p class="quiet">Race code</p><div class="num">${live.room.code}</div><p class="quiet">Scan it, or type the code</p></div></div>
   <label>Your name<input id="nick" maxlength="10" autocomplete="off" placeholder="Anything short"></label>

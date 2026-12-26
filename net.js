@@ -49,7 +49,7 @@ async function join(code){
   if(!up()){leave();throw new Error('offline')}
   addEventListener('pagehide',()=>{if(open)pub({gone:1})});
   addEventListener('pageshow',()=>{dirty=true});
-  return {code,peers:()=>[...peers.values()],onPeers:f=>{fns.add(f)},connected:up,leave,
+  return {code,peers:()=>[...peers.values()],onPeers:f=>{fns.add(f);setTimeout(()=>{if(fns.has(f))f()})},connected:up,leave,
     presence:async o=>{mine={...mine,...o};for(const k in mine)if(mine[k]===null)delete mine[k];dirty=true}};
 }
 window.lastRunNet={join,clean,code:()=>rnd(5,CHARS)};
