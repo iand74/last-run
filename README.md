@@ -15,7 +15,7 @@ Keyboard: left and right arrows to carve, P to pause.
 Plain HTML, canvas and JavaScript, with no build step.
 
 - `index.html`: the whole game.
-- `net.js`: live races. GitHub Pages has no server, so phones exchange positions through three free public MQTT relays (EMQX, HiveMQ and shiftr.io). Anyone who knows a race code can see that race, so use nicknames.
+- `net.js`: live races. GitHub Pages has no server, so phones exchange positions through three free public MQTT relays (EMQX, HiveMQ and Eclipse). Anyone who knows a race code can see that race, so use nicknames.
 - `sw.js`: keeps a copy on the phone, so everything except live races works offline. A new version shows up the second time the game is opened. If you add files, list them there and change the cache name.
 
 Third-party: [MQTT.js](https://github.com/mqttjs/MQTT.js) (MIT), [qrcode-generator](https://github.com/kazuhikoarase/qrcode-generator) (MIT), Paytone One and Figtree (SIL Open Font License).
