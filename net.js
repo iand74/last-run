@@ -1,11 +1,13 @@
-// Live races for a site with no server. Each phone sends its own skier through two free public
+// Live races for a site with no server. Each phone sends its own skier through three free public
 // relays (MQTT over secure WebSockets), under a topic named after the race code. No accounts.
 // Everything here is public to anyone who guesses the code, so only nicknames travel.
 {
 const APP='iand74-last-run-v1', CHARS='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
 const local=['localhost','127.0.0.1'].includes(location.hostname);
 const RELAYS=local&&new URLSearchParams(location.search).get('relay')?[new URLSearchParams(location.search).get('relay')]
-  :['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+  :['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt',
+   // ordinary web port, for networks that block the other two; public:public is its published guest login
+   'wss://public:public@public.cloud.shiftr.io'];
 const rnd=(n,s)=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>s[b%s.length]).join('');
 const me=rnd(10,'abcdefghijkmnpqrstuvwxyz23456789');
 const clean=s=>String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,5);
